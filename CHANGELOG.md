@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Security
+
+- Bump vite to 8.4.3 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
+
 - Fixed: only replay-safe requests are retried (GET/HEAD/OPTIONS, or `idempotent: true`, which the read-only POST searches now set). A request that may write is never sent twice on a 429, 5xx or network error. A 503 with `Retry-After` keeps the wait in its `ServerError` message.
 - Fixed: HTTP 429 retries are bounded. A 429 is retried at most once (and never more than `maxRetries`), and only when `Retry-After` (seconds or HTTP date) is at most 10 s, waiting exactly that long with no backoff on top. With no `Retry-After` it is not retried; the error reports 60 s, which is never used as a delay. A longer `Retry-After` is no longer waited for (it used to hold the call for up to 60 s per attempt). `RateLimitError` now reads `ThreatLocker rate-limited the request (HTTP 429) for <path>. Try again in N s.`
 - Added: `AuditLogEntry.groupByCount` so grouped `auditLog.search()` results are typed
